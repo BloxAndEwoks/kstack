@@ -45,7 +45,6 @@ only the contiguous verified run.
 
 ## After merge
 
-Once the PR has merged (whether merged by the owner or by an explicitly
-instructed agent), run `/kstack:housekeep` in unit-close mode to prune the
-merged worktree/clone, local branch, unit containers, and stale
-`.kstack/review/` state.
+Once the PR has merged, `/kstack:housekeeping` is available to clean up the
+unit's worktree/clone, branch, ephemeral containers, and stale `.kstack/review/`
+scratch.

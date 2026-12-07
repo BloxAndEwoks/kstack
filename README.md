@@ -112,7 +112,7 @@ or let the host auto-route — every skill description declares when it fires
 ("route a task", "failed checks", "review this"). The bookend skills are also
 directly callable: `/kstack:init`, `/kstack:open-pr`, `/kstack:review`,
 `/kstack:review-loop`, `/kstack:fix-ci`, `/kstack:sync`, `/kstack:land`,
-`/kstack:housekeep`, `/kstack:verify-contract`, `/kstack:learn`,
+`/kstack:housekeeping`, `/kstack:verify-contract`, `/kstack:learn`,
 `/kstack:commit`, `/kstack:update-pr`, `/kstack:merge`, `/kstack:sync-upstream`,
 `/kstack:run-commands`. On Codex, `@kstack` invokes the plugin explicitly.
 
@@ -131,7 +131,7 @@ directly callable: `/kstack:init`, `/kstack:open-pr`, `/kstack:review`,
 | `/kstack:fix-ci` | Failed-check triage: real failure vs infra flake vs stale |
 | `/kstack:sync` `/kstack:sync-upstream` | Upstream sync/publish; upstream-wins rebases |
 | `/kstack:merge` `/kstack:land` | Local merge; merge-readiness gate + owner handoff |
-| `/kstack:housekeep` | Post-merge unit cleanup and periodic sweep: dangling worktrees/clones, gone branches, stopped Docker cruft, stale `.kstack/review/` state, and lightweight docs lint |
+| `/kstack:housekeeping` | Repo and environment hygiene: merged worktrees/clones, gone branches, stopped containers/caches, stale `.kstack/review/` scratch, and lightweight docs-hygiene checks |
 | `/kstack:run-commands` | Session run-command setup (`tasks.json` + `worktreeCreated`) |
 | `/kstack:learn` | Durable learning capture to the repo's rules/docs/skills |
 | `agents/reviewer` | Non-author reviewer subagent profile (local hosts) |

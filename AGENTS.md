@@ -37,8 +37,8 @@ the repo where it does.
 4. `fix-ci` owns check failures; `sync` keeps the branch current.
 5. `land` writes the durable `.kstack/ledger.jsonl` record, reports
    merge-readiness, and stops. The owner merges unless they explicitly instruct
-   otherwise. Once merged, `housekeep` cleans up the unit's worktree, branch,
-   containers, and stale review scratch.
+   otherwise. After merge (or periodically), `housekeeping` cleans up unit
+   residue and environment cruft.
 
 ## Build advice
 
