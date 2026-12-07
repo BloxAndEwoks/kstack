@@ -127,7 +127,7 @@ directly callable: `/kstack:init`, `/kstack:open-pr`, `/kstack:review`,
 | `/kstack:open-pr` `/kstack:update-pr` | PR open/update with the Summary + Verification body contract |
 | `/kstack:review` | The independent review pass before the PR — Devin Review's taxonomy plus a simplify lens |
 | `/kstack:review-loop` | Normalizes every review source into findings; dispositions each |
-| `/kstack:verify-contract` | The verification contract — two seats (pre-design look, post-build drive), self-maintaining at the point of use: bootstraps when absent, health-checks when present, drifts fork to recipe-fix or product-finding |
+| `/kstack:verify-contract` | The verification contract — 6-part shape (`Launch`/`Doctor`/`Drive`/`Evidence`/`Cleanup`/`Surfaces`), two seats (pre-design look, post-build drive), self-bootstrapping & proved end-to-end when absent, drifts fork to recipe-fix or product-finding |
 | `/kstack:fix-ci` | Failed-check triage: real failure vs infra flake vs stale |
 | `/kstack:sync` `/kstack:sync-upstream` | Upstream sync/publish; upstream-wins rebases |
 | `/kstack:merge` `/kstack:land` | Local merge; merge-readiness gate + owner handoff |
@@ -191,9 +191,9 @@ process cwd. Tools:
 State layering: **PR = the conversation, `.kstack/ledger.jsonl` = the index over
 conversations, `AGENTS.md` = repo profile and distilled lessons** (via `learn`),
 **`docs/architecture.md` = bounded present-tense system map**. Live working sets
-(`.kstack/review/`) stay local; records commit. On-demand document templates
-(architecture map, PRD, ADR, probe, ops note) live in `templates/` — triggered
-when warranted, never mandated; see `skills/unit/references/artifacts.md`.
+(`.kstack/review/`) stay local; records commit. On-demand document templates (verification contract, architecture map, PRD, ADR,
+probe, ops note) live in `templates/` — triggered when warranted, never mandated;
+see `skills/unit/references/artifacts.md`.
 
 Hosts without plugin MCP: the skills fall back to `gh` + the same store files —
 the store is plain JSON, no tool required. `/bin/sh mcp/run.sh --doctor`

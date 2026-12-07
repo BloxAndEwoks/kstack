@@ -105,8 +105,11 @@ that grew when a smaller shape was available is the one exception.
 - Every finding: *what* is wrong, *why it matters*, `confidence`, and
   `remediation` when you can name the fix.
 - Prefer few, high-signal findings. No style nits. Nothing that is already correct.
-- Reachability is evidence, not opinion: if you claim reachable, say how — the
-  call path, the input, the state. "Could theoretically" is `investigate`.
+- **Reachability and safety are evidence, not opinion.** State how far you
+  proved a claim on the evidence ladder: `1` asserted → `2` cited `file:line` →
+  `3` walked path → `4` ran real code/script → `5` reproduced in the running
+  app. A `severe` bug or security finding names the call path, input, and state
+  (and rung reached); "could theoretically" is `investigate`.
 
 ## Output
 
