@@ -42,3 +42,10 @@ gh api -X PUT repos/{o}/{r}/pulls/{n}/merge-async -f merge_method=merge
 
 On stacked PRs, merge-async merges the stack bottom-up to the requested PR; land
 only the contiguous verified run.
+
+## After merge
+
+Once the PR has merged (whether merged by the owner or by an explicitly
+instructed agent), run `/kstack:housekeep` in unit-close mode to prune the
+merged worktree/clone, local branch, unit containers, and stale
+`.kstack/review/` state.
