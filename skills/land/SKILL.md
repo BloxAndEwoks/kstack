@@ -26,7 +26,7 @@ description: Check a PR's merge readiness — checks green, findings disposed, v
 
 ## The handoff
 
-Report: PR link, the four gate items with their real outcomes, and what the owner
+Report: PR link, the five gate items with their real outcomes, and what the owner
 should know before merging (deploy implications, ordered stack position, deferred
 triggers). Then **stop**.
 

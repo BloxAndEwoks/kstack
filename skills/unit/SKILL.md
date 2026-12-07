@@ -103,7 +103,10 @@ Security rules:
   places the original never would.
 - **Never put a worktree (or its env files) on a synced or shared path** —
   `~/Documents` may be iCloud-synced; a copied `.env` there syncs to the cloud.
-  Sibling dirs and `/tmp` are fine; synced folders are not.
+  And if the main checkout itself lives on a cloud-synced drive (e.g. iCloud),
+  a `git worktree` still shares its evicted `.git` directory and can stall or
+  fail — isolate via a fresh clone outside the synced folder instead. Sibling
+  dirs and `/tmp` are fine; synced folders are not.
 - Check `git status --ignored` in the main checkout for what else won't be
   there — fixtures, local DBs, cert files. If the repo has `run-commands`
   entries with `runOn: "worktreeCreated"`, they may already cover this —

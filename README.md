@@ -4,7 +4,7 @@ The bookended PR loop, portable to any agent host that reads `SKILL.md`.
 
 **`task → worktree → commits → review → PR → merge-ready handoff`**
 
-In a repo with its own process file and router, `loop` yields — the repo's
+In a repo with its own process file and router, `unit` yields — the repo's
 process runs, and kstack's skills remain available as a toolbox inside it.
 
 Devin's cloud sessions work this way: an isolated environment, a PR as the output
@@ -122,7 +122,7 @@ directly callable: `/kstack:init`, `/kstack:open-pr`, `/kstack:review`,
 |---|---|
 | `/kstack:init` | Cold-start bootstrap (`AGENTS.md`, `docs/architecture.md`, wiring) or mid-stream docs audit and cleanup |
 | `/kstack:unit` | Router — captures BASE, opens the worktree, matches a playbook |
-| `loop/playbooks/` | `feature` `bugfix` `perf` `docs` `chore` `investigate` `stack` |
+| `skills/unit/playbooks/` | `feature` `bugfix` `perf` `docs` `chore` `investigate` `stack` |
 | `/kstack:commit` | Convention-matched commits |
 | `/kstack:open-pr` `/kstack:update-pr` | PR open/update with the Summary + Verification body contract |
 | `/kstack:review` | The independent review pass before the PR — Devin Review's taxonomy plus a simplify lens |
@@ -136,7 +136,7 @@ directly callable: `/kstack:init`, `/kstack:open-pr`, `/kstack:review`,
 | `/kstack:learn` | Durable learning capture to the repo's rules/docs/skills |
 | `agents/reviewer` | Non-author reviewer subagent profile (local hosts) |
 | `kstack` MCP server | `session_context` + the findings store for any harness |
-| `loop/references/testing.md` | Testing doctrine — behavior-first, the AI failure modes, suite health, perf-testing rules; cited by playbooks, the reviewer, and the repo template |
+| `skills/unit/references/testing.md` | Testing doctrine — behavior-first, the AI failure modes, suite health, perf-testing rules; cited by playbooks, the reviewer, and the repo template |
 | `skills/unit/references/artifacts.md` | Documentation contract — `docs/architecture.md` + on-demand `docs/{adrs,prds,probes,ops}/`, spike vs. probe vs. premortem, and anti-bloat laws |
 | `templates/AGENTS.template.md` | Minimal repo profile for repos without one — `unit` offers it once when no procedure file exists (or `/kstack:init` bootstraps it) |
 

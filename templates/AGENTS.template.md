@@ -14,7 +14,7 @@ authority on this repo's specifics.
 
 ## Verification
 
-The verification contract lives at `VERIFY.md` (committed) — `/kstack:verify`
+The verification contract lives at `VERIFY.md` (committed) — `/kstack:verify-contract`
 bootstraps it on first use and health-checks it on every use. The real surfaces
 this repo ships and how to drive them: <list them>.
 
