@@ -14,7 +14,11 @@ it does.
 - Never force-push, amend, rewrite, or drop commits without explicit approval.
 - Never skip hooks (`--no-verify`) or signing (`--no-gpg-sign`).
 - Never merge autonomously. `land` ends at a merge-ready handoff; merging is the
-  owner's act unless the repo's own rules say otherwise.
+  owner's act unless the repo's own rules say otherwise or the owner explicitly
+  instructs otherwise.
+- Never run owner-only or irreversible operational actions (such as production
+  database migrations, destructive DB operations, or production switches/deploys)
+  unless the owner explicitly instructs otherwise.
 - Never commit secrets or generated artifacts, and never post secrets or
   credentials to a PR — comments and findings are public to anyone with repo
   access.
@@ -32,7 +36,8 @@ it does.
    review comments then go through `review-loop`, judged against the fix delta.
 4. `fix-ci` owns check failures; `sync` keeps the branch current.
 5. `land` writes the durable `.kstack/ledger.jsonl` record, reports
-   merge-readiness, and stops. The owner merges.
+   merge-readiness, and stops. The owner merges unless they explicitly instruct
+   otherwise.
 
 ## Build advice
 

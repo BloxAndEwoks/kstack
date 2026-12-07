@@ -33,6 +33,9 @@ Facts the code does not show — append the next one the first time it bites:
 
 - <e.g. "the deploy target pins Python 3.11; the dev venv runs 3.13">
 - <e.g. "X mutates process-global state — no thread-level parallelism">
+- Owner-only operational actions (e.g. production migrations, destructive DB
+  commands, production switches) stay with the owner unless the owner explicitly
+  instructs otherwise.
 
 ## Build principles
 
@@ -52,6 +55,7 @@ modes listed there are checked before a test counts.
 
 ## Merging
 
-Merging is the owner's act. The agent opens the PR and stops; `/kstack:land`
-reports merge-readiness. <State deploy implications — e.g. "main deploys via
-Railway" — here.>
+Merging is the owner's act unless the owner explicitly instructs otherwise. By
+default, the agent opens the PR and stops; `/kstack:land` reports
+merge-readiness. <State deploy implications — e.g. "main deploys via Railway" —
+here.>

@@ -17,7 +17,8 @@ two units.
    assertions via public APIs; every new test must be able to name the diff that
    would fail it.
 3. **Build in commits.** One commit per coherent checkpoint. Reversible steps can
-   proceed without asking; pause on irreversible writes.
+   proceed without asking; pause on irreversible writes unless the owner
+   explicitly instructs otherwise.
 4. **Verify via `/kstack:verify-contract`.** The check suite is the floor; the seat is
    driving the changed behavior on the real surface — the app, the CLI, the
    endpoint — not a proxy.
@@ -27,6 +28,7 @@ two units.
 7. **`/kstack:open-pr`** — write the PR against BASE, with the review in its body,
    then `review-loop` again for every comment the PR collects.
 8. **`/kstack:fix-ci`** on any failed check.
-9. **`/kstack:land`** — report merge-readiness; the owner merges.
+9. **`/kstack:land`** — report merge-readiness; the owner merges unless they
+   explicitly instruct otherwise.
 
 **Reply:** what was built, what was chosen and why, open decisions. The PR link.

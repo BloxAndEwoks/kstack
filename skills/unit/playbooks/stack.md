@@ -21,7 +21,8 @@ below it.
 Landing is strictly bottom-up. On hosts with stacked-PR support (GitHub's native
 stacks, Graphite), the platform retargets each PR as its base merges. Without it:
 
-1. Merge the bottom PR (or hand it to the owner — the merge is the owner's act).
+1. Merge the bottom PR (or hand it to the owner — the merge is the owner's act
+   unless explicitly instructed otherwise).
 2. Retarget the next PR's base to the trunk (`gh pr edit <n> --base main`).
 3. Watch for conflicts at each retarget: `git merge-tree --write-tree origin/main
    <branch>` predicts them before the merge attempt.

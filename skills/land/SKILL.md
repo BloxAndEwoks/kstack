@@ -1,6 +1,6 @@
 ---
 name: land
-description: Check a PR's merge readiness — checks green, findings disposed, verdict posted — then hand off to the owner. Never merges autonomously.
+description: Check a PR's merge readiness — checks green, findings disposed, verdict posted — then hand off to the owner. Never merges without explicit owner instruction or repo delegation.
 ---
 
 # Land — merge-readiness, then the owner's act
@@ -30,9 +30,10 @@ Report: PR link, the four gate items with their real outcomes, and what the owne
 should know before merging (deploy implications, ordered stack position, deferred
 triggers). Then **stop**.
 
-Merging is the owner's act. Where the repo's own rules explicitly delegate the merge
-to the agent (a merge queue, a documented auto-merge convention), `gh pr merge` —
-or the stacked `merge-async` endpoint for stacked PRs:
+Merging is the owner's act unless the owner explicitly instructs otherwise. Where
+the owner instructs you to merge or the repo's own rules explicitly delegate the
+merge to the agent (a merge queue, a documented auto-merge convention), `gh pr merge`
+— or the stacked `merge-async` endpoint for stacked PRs:
 
 ```bash
 gh api -X PUT repos/{o}/{r}/pulls/{n}/merge-async -f merge_method=merge
