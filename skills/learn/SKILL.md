@@ -25,8 +25,10 @@ In order of preference:
 2. **The verification contract** (`.kstack/verify.md` or the repo's `VERIFY.md`) —
    for anything about *how to verify*: launch commands, surface entry points, env
    vars, the smoke order. This is the local equivalent of cloud Knowledge.
-3. **A repo doc** — for facts, decisions, measurements. Follow the repo's doc
-   spine conventions.
+3. **A repo doc** — for facts, decisions, measurements, or runbooks. Follow the
+   repo's existing docs structure where one exists; otherwise place per
+   `skills/unit/references/artifacts.md` (`docs/architecture.md` or
+   `docs/{adrs,prds,probes,ops}/`).
 4. **A repo skill** (`.devin/skills/<name>/SKILL.md`, `.github/skills/`, or
    `.agents/skills/` per host) — for a multi-step procedure worth invoking by name.
 5. **User-level rules** (`~/.config/devin/` or the host's global config) — only for

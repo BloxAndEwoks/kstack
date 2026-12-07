@@ -95,6 +95,11 @@ that grew when a smaller shape was available is the one exception.
   `skills/unit/references/testing.md`: mirror tests, mock-overfitting, vacuous
   assertions, happy-path-only, snapshot reflexes, isolation leaks, unexplained
   skips. A test that can't name the diff that would fail it is itself a finding.
+- **Doc-code drift.** If the diff changes architecture, contracts, invariants,
+  or ops behavior and visibly contradicts an existing doc in `docs/` (or leaves
+  `docs/architecture.md` or an active PRD stale), raise it as a `flag`
+  (`investigate` or `note`, or with `based_on_repo_rules: true` when `AGENTS.md`
+  requires doc updates).
 - Anchor every finding: `path`, `start_line`, `end_line`, `side`. No orphan
   opinions.
 - Every finding: *what* is wrong, *why it matters*, `confidence`, and

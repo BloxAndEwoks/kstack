@@ -12,7 +12,8 @@ no code artifact — answer those directly.
 
 The repo's own procedure file (`AGENTS.md`, `CONTRIBUTING.md`, or equivalent) outranks
 this plugin on every repo-specific question — commands, deploy policy, who merges,
-review conventions. Read it first when it exists.
+review conventions, docs layout. Read it first when it exists, along with
+`docs/architecture.md` (or whatever orientation doc it points to).
 
 **Intake from a spec.** A unit may arrive as a PRD section, an issue, or a task
 sentence — the artifact is the contract, not the process that produced it.
@@ -45,15 +46,20 @@ may spawn outside the workspace and needs to be pointed at the consuming repo.
   `AGENTS.md` says "work enters through X", or names its own playbooks) →
   **yield**. Report the repo's router and stop routing — the repo's process runs;
   kstack's other skills remain callable as a toolbox inside it.
-- **No procedure file at all** → offer to scaffold one from
-  `templates/AGENTS.template.md` (repo profile: commands, machine constraints,
-  verification pointer, merge policy). One offer per repo; decline means proceed
-  without one.
+- **No procedure file at all** → offer to scaffold `AGENTS.md` from
+  `templates/AGENTS.template.md` (or suggest `/kstack:init` on a cold-start repo
+  or a mid-stream repo with scattered docs). One offer per repo; decline means
+  proceed without one.
 - **Procedure file exists but names no process** → it parameterizes this loop;
   proceed.
 
 **First contact.** When this is the first kstack unit a repo has seen, check for
 and set up what the loop's later stages depend on:
+
+- **Docs layout.** Existing structured docs stay in place. On a cold-start repo,
+  never create empty `docs/` subfolders up front — `docs/architecture.md` and
+  `docs/{adrs,prds,probes,ops}/` appear on demand per `references/artifacts.md`
+  (or via `/kstack:init`).
 
 - **`.kstack/` state.** The review store auto-excludes `.kstack/review/` via
   `.git/info/exclude` on first write — verify the entry is the *narrow* form; a

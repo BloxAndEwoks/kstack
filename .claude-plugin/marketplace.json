@@ -8,7 +8,7 @@
       "name": "kstack",
       "source": "./",
       "description": "The bookended PR loop: task -> worktree -> commits -> review -> PR -> merge-ready handoff.",
-      "version": "1.2.1"
+      "version": "1.3.0"
     }
   ],
   "description": "The bookended PR loop plugin marketplace"

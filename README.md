@@ -110,16 +110,17 @@ router consumes the PRD; it doesn't police how it was written.
 
 or let the host auto-route — every skill description declares when it fires
 ("route a task", "failed checks", "review this"). The bookend skills are also
-directly callable: `/kstack:open-pr`, `/kstack:review`, `/kstack:review-loop`,
-`/kstack:fix-ci`, `/kstack:sync`, `/kstack:land`, `/kstack:verify-contract`,
-`/kstack:learn`, `/kstack:commit`, `/kstack:update-pr`, `/kstack:merge`,
-`/kstack:sync-upstream`, `/kstack:run-commands`. On Codex, `@kstack` invokes the
-plugin explicitly.
+directly callable: `/kstack:init`, `/kstack:open-pr`, `/kstack:review`,
+`/kstack:review-loop`, `/kstack:fix-ci`, `/kstack:sync`, `/kstack:land`,
+`/kstack:verify-contract`, `/kstack:learn`, `/kstack:commit`, `/kstack:update-pr`,
+`/kstack:merge`, `/kstack:sync-upstream`, `/kstack:run-commands`. On Codex,
+`@kstack` invokes the plugin explicitly.
 
 ## The surface
 
 | piece | what it does |
 |---|---|
+| `/kstack:init` | Cold-start bootstrap (`AGENTS.md`, `docs/architecture.md`, wiring) or mid-stream docs audit and cleanup |
 | `/kstack:unit` | Router — captures BASE, opens the worktree, matches a playbook |
 | `loop/playbooks/` | `feature` `bugfix` `perf` `docs` `chore` `investigate` `stack` |
 | `/kstack:commit` | Convention-matched commits |
@@ -135,7 +136,8 @@ plugin explicitly.
 | `agents/reviewer` | Non-author reviewer subagent profile (local hosts) |
 | `kstack` MCP server | `session_context` + the findings store for any harness |
 | `loop/references/testing.md` | Testing doctrine — behavior-first, the AI failure modes, suite health, perf-testing rules; cited by playbooks, the reviewer, and the repo template |
-| `templates/AGENTS.template.md` | Minimal repo profile for repos without one — `loop` offers it once, only when no procedure file exists |
+| `skills/unit/references/artifacts.md` | Documentation contract — `docs/architecture.md` + on-demand `docs/{adrs,prds,probes,ops}/`, spike vs. probe vs. premortem, and anti-bloat laws |
+| `templates/AGENTS.template.md` | Minimal repo profile for repos without one — `unit` offers it once when no procedure file exists (or `/kstack:init` bootstraps it) |
 
 ## The QA layer
 
@@ -186,10 +188,11 @@ process cwd. Tools:
   `jq` the ledger, read the archive for detail
 
 State layering: **PR = the conversation, `.kstack/ledger.jsonl` = the index over
-conversations, `AGENTS.md` = distilled lessons** (via `learn`). Live working sets
+conversations, `AGENTS.md` = repo profile and distilled lessons** (via `learn`),
+**`docs/architecture.md` = bounded present-tense system map**. Live working sets
 (`.kstack/review/`) stay local; records commit. On-demand document templates
-(PRD, ADR, ops note) live in `templates/` — triggered when warranted, never
-mandated; see `skills/unit/references/artifacts.md`.
+(architecture map, PRD, ADR, probe, ops note) live in `templates/` — triggered
+when warranted, never mandated; see `skills/unit/references/artifacts.md`.
 
 Hosts without plugin MCP: the skills fall back to `gh` + the same store files —
 the store is plain JSON, no tool required. `/bin/sh mcp/run.sh --doctor`

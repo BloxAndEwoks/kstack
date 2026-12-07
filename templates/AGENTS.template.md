@@ -18,14 +18,22 @@ The verification contract lives at `VERIFY.md` (committed) — `/kstack:verify`
 bootstraps it on first use and health-checks it on every use. The real surfaces
 this repo ships and how to drive them: <list them>.
 
+## Docs
+
+- `docs/architecture.md` — bounded present-tense map of the system shape,
+  boundaries, and invariants. Rewrite in place when shape changes; never append
+  a PR-by-PR changelog.
+- On-demand folders (created only when the first document earns its file):
+  `docs/adrs/` (`NNN-<slug>.md`), `docs/prds/` (`NNN-<slug>.md`), `docs/probes/`
+  (`NNN-<slug>.md`), `docs/ops/` (`<slug>.md`).
+- Follow the plugin's `skills/unit/references/artifacts.md` for when each earns
+  its file and for the one-home-per-fact rule.
+
 ## Records
 
 Each landed unit appends a row to the committed `.kstack/ledger.jsonl`
 (findings, mechanisms, dispositions, verdict, verified surfaces) and archives
 its full finding set to `.kstack/archive/` — the queryable index over units.
-Larger artifacts (PRD/ADR/ops) come from the kstack `templates/` on demand —
-see the plugin's `skills/unit/references/artifacts.md` for when each earns
-its file.
 
 ## Machine constraints
 

@@ -6,8 +6,8 @@ This plugin carries one contract: **work enters as a task and exits as a merge-r
 
 The repository's own procedure file (its `AGENTS.md`, `CONTRIBUTING.md`, or equivalent)
 is the authority on this repo's specifics: commands, constraints, deploy policy, who
-merges. kstack supplies the loop where the repo has none, and yields to the repo where
-it does.
+merges, docs layout. kstack supplies the loop where the repo has none, and yields to
+the repo where it does.
 
 ## The nevers
 

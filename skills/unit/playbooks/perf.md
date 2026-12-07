@@ -10,8 +10,10 @@ baseline, with the measurement attached.
    profile, instrument, or bisect. The change goes where the measurement points.
 3. **One change per measurement.** Change one thing, re-measure. Multiple changes in
    one step means no attribution.
-4. **Keep the evidence.** The before/after numbers go in the commit message or the
-   PR Verification section. A perf claim without numbers is a story.
+4. **Keep the evidence.** The before/after numbers go in the commit message or
+   the PR Verification section. A perf claim without numbers is a story. When
+   the trace settles a durable architectural or workload assumption, record it
+   as a probe per `../references/artifacts.md`.
 5. **Regression guard.** If the repo has a perf-sensitive path, the test or benchmark
    that would catch a regression ships with the change.
 6. **`/kstack:review`** → **`/kstack:review-loop`** → **`/kstack:open-pr`** →
