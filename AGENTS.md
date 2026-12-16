@@ -59,6 +59,21 @@ fields (storing it would give the fact a second home), and a handle that only
 carries mechanism and that no behavior reads (a DOM ref, a cancel handle). This holds for a quick review fix as much as for a build. Put it in every
 builder brief, and ask "where does each fact live?" in every review.
 
+## CI advice
+
+**Never test the same tree twice.** A pull request run checks out the synthetic
+merge onto its base; when the base has not moved, the landing commit has the
+identical `HEAD^{tree}` whether merged, squashed, or rebased. Key heavy CI jobs
+on a hash of `HEAD^{tree}`, the job name, and any external runtime inputs the
+result depends on (runner OS, runtime version, calendar date where tests read
+today); skip on a recent hit (and run in full on explicit re-run attempts), and
+record the pass only as the job's final step after full success in a store
+readable across the PR-to-base boundary (a shared runner/object store or
+check-run lookup — not branch-scoped `actions/cache`), written only by trusted
+same-repo runs. Leave fast external-advisory or secret-history scans uncached.
+If the base moved, the tree differs and runs in full; every missing, partial,
+unreadable, or stale record is a miss.
+
 ## Anti-spiral rule
 
 Review iterates until findings are adequately resolved — the bound is zero
